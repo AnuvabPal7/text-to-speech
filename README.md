@@ -10,6 +10,25 @@ A complete, production-grade Text-to-Speech web application developed according 
 
 ---
 
+## Screenshots
+
+### Main Screen
+Enter text, pick a language and voice, and generate speech.
+
+![Main Screen](screenshots/dashboard.jpg)
+
+### Playback and History
+Play or download the generated audio and revisit past generations.
+
+![Playback and History](screenshots/feature.jpg)
+
+### Rate-Limited API
+The paid /api/tts endpoint returns 429 with a Retry-After header once the per-IP limit is exceeded.
+
+![Rate-Limited API](screenshots/protected-api.png)
+
+---
+
 ## 1. Architecture & Technology Stack
 
 ```
@@ -119,10 +138,6 @@ CORS_ALLOWED_ORIGINS=https://your-frontend.vercel.app
 
 **Optional (all have sensible defaults):**
 ```properties
-# Database
-spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/tts_db}
-spring.datasource.username=${DB_USERNAME:postgres}
-
 # AWS Polly
 aws.region=${TTS_AWS_REGION:ap-northeast-2}
 aws.polly.default-voice=${TTS_AWS_POLLY_VOICE:Joanna}
@@ -177,9 +192,9 @@ Leave this unset for local development — Vite's dev server proxy (`vite.config
 The application is configured for **Supabase PostgreSQL** using **Flyway** for migrations.
 
 ### Required Supabase Connection Details:
-1. **DB URL (`DB_URL`)**: `jdbc:postgresql://aws-0-[region].pooler.supabase.com:6543/postgres?sslmode=require` (connection pooler, recommended)
-2. **DB Username (`DB_USERNAME`)**: `postgres.[project-ref]` (pooler) or `postgres` (direct)
-3. **DB Password (`TS_PASSWORD`)**: your Supabase database password
+1. **DB URL**: set `spring.datasource.url` in `application.properties`, e.g. `jdbc:postgresql://aws-0-[region].pooler.supabase.com:5432/postgres` (Supabase session pooler)
+2. **DB Username**: set `spring.datasource.username` in `application.properties`, e.g. `postgres.[project-ref]` (not a secret)
+3. **DB Password (`TS_PASSWORD`)**: your Supabase database password (environment variable only)
 4. **HikariCP settings** are pre-tuned in `application.properties` for Supabase's connection limits (max pool size 5, short max-lifetime to avoid stale PgBouncer connections)
 
 ### Schema
